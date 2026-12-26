@@ -8,6 +8,7 @@ import { sentence, change, PER, tap } from "./request.js";
 import { result } from "./result.js";
 import { talk, tag, wire } from "./talk.js";
 import { romanise } from "./roman.js";
+import { game } from "./game.js";
 
 const $ = id => document.getElementById(id), app = $("app"), say = $("say"), sheet = $("sheet"), tools = $("tools");
 document.querySelector(".brand .o").innerHTML = CALLER;
@@ -38,6 +39,7 @@ async function route() {
   leave?.(); leave = null; hush(); ear.stop();
   const turn = ++going, [, a, id] = location.hash.split("/");
   try {
+    if (a === "game") { disconnect(); state.search = null; leave = game((words, body) => show("game", { words, body }), () => turn === going); cast(); stage.setMode("peek"); return; }
     if (a !== "s") { disconnect(); state.search = null; state.people = []; state.off.clear(); return await home(turn); }
     if (state.search?.id !== id) {
       disconnect(); state.people = []; state.off.clear(); state.prep = null; state.focus = null; state.pinned = false;
@@ -124,7 +126,7 @@ async function home(turn, text = "", trouble = "") {
   show("home", {
     words: [h("h1", {}, "What do you need?"), h("p", {}, "It phones several places at once, bargains, and brings you one answer.")], bar: [historyTool()],
     body: [!on && h("p", { class: "calm" }, h("b", {}, "Calls are off. "), state.status.key ? message("calls_off_key") : message("calls_off_no_key")),
-      form, wrong, h("p", { class: "label" }, "Or try one"), examples, h("p", { class: "small mute" }, "Not for medicines or emergencies. ", h("a", { href: "example/" }, "Hear a recorded run"))],
+      form, wrong, h("p", { class: "label" }, "Or try one"), examples, h("p", { class: "small mute" }, "Not for medicines or emergencies. ", h("a", { href: "example/" }, "Hear a recorded run"), " · ", h("a", { href: "#/game" }, "Try her yourself: you be the owner"))],
   });
   fail(wrong, trouble); cast(); stage.setMode("peek"); grow();
   leave = () => speak.stop();

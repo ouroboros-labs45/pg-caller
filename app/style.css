@@ -154,3 +154,17 @@ blockquote { background:var(--tint); border-radius:20px; padding:16px 18px; font
 /* price tags, not faces */
 .face .tag { stroke:#210a15; stroke-width:3 } .face .ring { transform-box:fill-box; transform-origin:50% 50% } [data-talk=them] .face .ring,[data-mood=ringing] .face .ring { animation:buzz .28s ease-in-out infinite alternate } [data-mood=happy] .face .tag,.chosen .face .tag { fill:#ffc42e } .noroman { display:none }
 @keyframes buzz { from { rotate:-9deg } to { rotate:9deg } }
+/* the shopkeeper game */
+.game { display:grid; gap:14px } .game-lines { display:grid; gap:10px; padding:0; list-style:none }
+.game-lines li { display:grid; gap:2px; padding:10px 14px; border-radius:16px; max-width:88% } .game-lines .who { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:.7 }
+.game-lines .her { background:var(--tint, #f6e6ee) } .game-lines .you { background:var(--ink, #1c0a14); color:#fff; justify-self:end }
+.game .chips { display:flex; flex-wrap:wrap; gap:8px } .game-say { display:flex; gap:8px } .game-say input { flex:1; min-width:0; min-height:48px; font-size:17px; padding:0 14px; border-radius:14px }
+.game-end { display:grid; gap:6px } .game-end s { opacity:.6 }
+/* game: no price tags over the headline, a clock, a result big enough to share */
+[data-phase=game] #stage .spots, [data-phase=game] #stage .wire, [data-phase=game] #stage .aim, [data-phase=game] #stage .carry { display:none }
+.game-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; position:sticky; top:0; background:inherit; z-index:1 }
+.game-clock { font:800 28px/1 var(--display, inherit); font-variant-numeric:tabular-nums; margin:0 } .game-clock.late { color:var(--pink) }
+.game-end { text-align:left } .game-off { font-weight:800; font-size:clamp(64px,19vw,120px); line-height:.95; margin:4px 0 8px; letter-spacing:-.02em } .game-off span { font-size:.45em }
+.game-from { font-size:clamp(28px,8vw,44px); font-weight:700; display:flex; flex-wrap:wrap; gap:.4em; align-items:baseline; margin:0 0 10px } .game-from s { opacity:.55; font-weight:600 } .game-from span { font-size:.55em; font-weight:500 }
+.game-not { font-weight:700; background:var(--sun, #ffd23f); color:var(--ink, #1c0a14); display:inline-block; padding:4px 10px; border-radius:6px }
+.game-say { position:sticky; bottom:0; background:inherit; padding-bottom:max(8px,env(safe-area-inset-bottom)) }

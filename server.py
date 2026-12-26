@@ -38,6 +38,7 @@ from caller.lines import LANGUAGES, NEW, VOICES
 from caller.person import save_wav
 from caller.practice import OWNERS, invent_places
 from caller.sarvam import RATE, OverBudget, Part, Sarvam, setting
+from caller.game import Game
 from caller.search import Search, links
 
 HERE = Path(__file__).parent
@@ -801,6 +802,52 @@ async def part(name: str):
 
 
 app.get("/app/{name:path}")(part)
+
+
+# ---- the shopkeeper game: you are the owner, she bargains with you. Typed, so it costs little ----
+
+GAME_HOLD = 1.0                  # rupees held for one game
+games: dict[str, Game] = {}
+
+
+class Reply(BaseModel):
+    words: str = Field("", max_length=300)
+    hang_up: bool = False
+
+
+def a_game(game_id: str) -> Game:
+    for key in [k for k, g in games.items() if g.old()]:
+        games.pop(key).hang_up()
+    if game_id not in games:
+        raise HTTPException(404, "That game is over. Start a new one.")
+    return games[game_id]
+
+
+@app.post("/api/games")
+async def new_game():
+    if not live():
+        sarvam()                     # says why
+    run, client = hold(GAME_HOLD, searches=1) if visitors else (None, app.state.sarvam)
+    if not visitors and sum(g.end is None for g in games.values()) >= MAX_AT_ONCE:
+        raise HTTPException(429, WORDS["too_many"])
+    g = Game(client)
+    games[g.id] = g
+    g.begin()
+    if run:
+        g.task.add_done_callback(lambda _: visitors.finished(run, client.spent, refund=client.spent < 0.01))
+    return dict(id=g.id, **g.since(0))
+
+
+@app.post("/api/games/{game_id}")
+async def game_reply(game_id: str, body: Reply):
+    g = a_game(game_id)
+    g.hang_up() if body.hang_up else g.say(body.words)
+    return dict(ok=True)
+
+
+@app.get("/api/games/{game_id}")
+async def game_read(game_id: str, after: int = 0):
+    return a_game(game_id).since(max(0, after))
 
 
 # ---- the recorded example, exactly as it is published ----
