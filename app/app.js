@@ -122,7 +122,7 @@ async function home(turn, text = "", trouble = "") {
   const examples = h("ul", { class: "try" }, TRY.map(([a, b]) => h("li", {}, h("button", { type: "button", disabled: !on, onclick: () => submit(a + b) }, h("span", {}, h("b", {}, a), b), icon("next")))));
   speak.button.disabled = send.disabled = !on;
   show("home", {
-    words: [h("h1", {}, "What do you need?"), h("p", {}, "It phones several places at once, bargains, and brings you one answer.")], bar: [historyTool()],
+    words: [h("h1", {}, "We don’t come down. Your price does."), h("p", {}, "Say what you need once. It calls several places at the same time, asks them all the same questions, and uses each one’s price to bring the others down while the calls are still running.")], bar: [historyTool()],
     body: [!on && h("p", { class: "calm" }, h("b", {}, "Calls are off. "), state.status.key ? message("calls_off_key") : message("calls_off_no_key")),
       form, wrong, h("p", { class: "label" }, "Or try one"), examples, h("p", { class: "small mute" }, "Not for medicines or emergencies. ", h("a", { href: "example/" }, "Hear a recorded run"))],
   });

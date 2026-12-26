@@ -8,7 +8,7 @@ import time
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from . import hunt as hunts
+from . import before as visit, hunt as hunts
 from .agent import Brief, Cover, Facts, Item, Place, Question
 from .answer import answer, money, rank
 from .board import Quote
@@ -300,7 +300,7 @@ class Search:
         return dict(id=self.id, created=self.created, request=self.request, title=self.title(), step=self.step(), busy=self.busy, details=self.details, plan=shown, own_quote_note=own and note(replace(self.brief, own_quote=own)),
                     practice=[dict(id=p.place.id, name=p.place.name, language=LANGUAGES[p.place.lang], note=NOTES.get(p.place.id, "")) for p in self.practice],
                     saved=self.saved, rounds=[{k: r[k] for k in ("id", "target", "at", "done")} | dict(calls=list(r["calls"].values())) for r in self.rounds],
-                    results=self.results(), best=self.best(), summary=self.summary() if self.rounds else "", minutes=[PICK_UP // 60, LONGEST // 60])
+                    results=self.results(), before=self.brief and self.rounds and visit.page(self.brief, self.results()) or None, best=self.best(), summary=self.summary() if self.rounds else "", minutes=[PICK_UP // 60, LONGEST // 60])
 
     def card(self) -> dict:
         """One row of the history."""

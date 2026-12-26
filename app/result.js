@@ -4,6 +4,7 @@ import { face } from "./faces.js";
 import { realPlaces } from "./places.js";
 import { sharing } from "./card.js";
 import { hear, readCall, tag, wire } from "./talk.js";
+import { beforeYouGo, verdictWords } from "./before.js";
 
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
 const none = t => /^none$/i.test(t || "");
@@ -101,6 +102,10 @@ export function result(s, { short, live, onCalls, onSaved }) {
   const offer = r => { const b = behind(s, r, won); return h("li", {}, h("details", {}, h("summary", {}, face(r.place.id, r.kind, r.place.name), h("span", { class: "grow" }, h("b", {}, short(r.place.name)), h("small", {}, !r.amount ? "Said yes" : b ? b.why : "Agreed")), r.amount && h("span", { class: "cost" }, r.came_down && h("s", {}, rupees(r.first_amount)), h("b", {}, rupees(total(r))), r.count && h("small", {}, "each"), b && h("small", { class: "why" }, b.tag))),
     h("div", { class: "stack" }, factList(facts(s, r)), changes(s, r), h("button", { type: "button", class: "quiet", onclick: callOf(r) }, "Read the call")))); };
 
+  const acts = h("div", { class: "acts" }, best?.place && h("button", { type: "button", class: "main", onclick: async e => { const b = e.currentTarget; b.setAttribute("aria-busy", "true"); await share(); b.removeAttribute("aria-busy"); } }, icon("share"), "Share"), live && again.length > 0 && s.rounds.length < 5 && h("button", { type: "button", onclick: () => bargain(s, again, total, short, onCalls) }, "Bargain again"));
+  const ring = h("button", { type: "button", class: "whom", onclick: () => realPlaces(s, onSaved) }, h("span", {}, h("b", {}, "Ring real places yourself"), h("small", {}, "Numbers near you, in Hyderabad")), icon("next"));
+  if (s.before?.places.length && rows.some(r => r.amount))       // the Before-you-go page replaces the old answer: each thing said once
+    return { words: verdictWords(s, short, slot), body: [beforeYouGo(s, { short, callOf, acts, extra: [best && aloud(s), ring] })], slot, win: won?.place.id, happy: won?.firm };
   const body = [
     h("p", { class: "label" }, s.title),
     why && h("p", {}, why),

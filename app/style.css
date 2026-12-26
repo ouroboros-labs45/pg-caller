@@ -154,3 +154,29 @@ blockquote { background:var(--tint); border-radius:20px; padding:16px 18px; font
 /* price tags, not faces */
 .face .tag { stroke:#210a15; stroke-width:3 } .face .ring { transform-box:fill-box; transform-origin:50% 50% } [data-talk=them] .face .ring,[data-mood=ringing] .face .ring { animation:buzz .28s ease-in-out infinite alternate } [data-mood=happy] .face .tag,.chosen .face .tag { fill:#ffc42e } .noroman { display:none }
 @keyframes buzz { from { rotate:-9deg } to { rotate:9deg } }
+
+/* Before you go: full blocks, giant type, few boxes */
+.byg { --sun:#ffd23f; margin-inline:-20px; padding:22px 20px; display:grid; gap:10px } .byg.pink { background:var(--pink); color:#fff } .byg.ink { background:var(--ink); color:#fff } .byg.sun { background:var(--sun); color:var(--ink) }
+.byg .huge { font-size:clamp(44px,13vw,76px); font-stretch:75%; line-height:.92; letter-spacing:-.01em; display:grid } .byg .big2 { font-size:34px; font-stretch:75% }
+.byg .kick,.byg-file .kick,.mine .kick { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; display:flex; gap:8px; align-items:center } .byg .tag { border:1.5px solid; border-radius:99px; padding:0 8px; letter-spacing:0; text-transform:none }
+.byg .line,.mine .line { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:6px 0; border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent) } .byg .soft { opacity:.75 }
+.byg .num,.byg-file .num { font-size:22px; font-weight:700 } .byg s { opacity:.5; font-size:15px; margin-left:6px }
+.byg-file { margin-inline:-20px } .byg-file > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; padding:18px 20px; background:var(--ink); color:#fff; font-size:24px }
+.byg-file > :not(summary) { margin-inline:20px } .byg-file > .byg { margin-inline:0 } .byg-file > .kick { margin-top:16px }
+.tea li { display:grid; grid-template-columns:40px 1fr auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line) } .tea b { text-align:right } .tea .dot { width:40px }
+.tea .hear { min-height:36px; width:36px; padding:0; background:var(--pink); color:#fff }
+.checks { display:grid; gap:18px } .checks .q { font-size:20px; font-weight:700 } .lv { justify-self:start; display:inline-block; background:var(--ink); color:var(--sun,#ffd23f); font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:.05em }
+.lv.none { background:transparent; color:var(--ink); border:1.5px solid var(--ink) } .checks li { display:grid; gap:6px }
+.tick { display:flex; gap:6px } .tick button { flex:1; min-height:40px; padding:0 8px; background:transparent; border:2px solid var(--ink); font-size:15px } .tick [aria-pressed=true] { background:var(--ink); color:#fff }
+.mine { margin-block:16px; padding:14px 0 } .cost { display:grid; gap:10px } .cost label { display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center } .cost label > span { grid-column:1/-1; font-weight:600; text-align:left; justify-self:start }
+.cost input { background:#fff; color:var(--ink); border:0; border-radius:8px; min-height:44px; padding:0 10px; width:100% }
+.cmp { overflow-x:auto; margin-inline:-20px; padding-inline:20px } .cmp table { border-collapse:collapse; font-size:15px; min-width:100% } .cmp th,.cmp td { text-align:left; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); vertical-align:top; white-space:nowrap }
+.cmp thead th { font-size:14px } .cmp tbody th { font-weight:500; color:var(--mute) } .cmp .num { font-size:17px } .cmp small { color:var(--deep); font-weight:600 }
+.byg-flow { display:grid; gap:0 } .byg-flow > .acts,.byg-flow > .aloud,.byg-flow > .whom { margin-top:16px } .back { justify-self:start; margin:8px 0 }
+.verdict { font-size:clamp(56px,16vw,96px); font-weight:700; font-stretch:75%; line-height:.9; margin-top:6px } #say .kick { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase }
+.byg .pick { all:unset; cursor:pointer; display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #ffffff2e } .byg .pick .grow { display:grid; flex:1 } .byg .pick small { opacity:.75; font-size:15px }
+.byg button.line { all:unset; cursor:pointer; display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #0000001f }
+.byg-more { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px } .byg .huge2 { font-size:64px; font-stretch:75%; line-height:1 }
+.chips { display:flex; flex-wrap:wrap; gap:6px } .chips button { min-height:38px; padding:0 14px; font-size:15px } .chips [aria-pressed=true] { background:#1c0a14; color:#fff }
+.across li { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:18px } .across b { text-align:right }
+.heard { display:flex; gap:16px; flex-wrap:wrap } .heard span { display:flex; align-items:center; gap:8px; font-weight:600 } .heard button { width:44px; min-height:44px; padding:0; flex:none }
